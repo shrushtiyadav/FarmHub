@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KiranaFarm Marketplace</title>
+
+    <link href="https://fonts.googleapis.com/css?family=Poppins:400,500,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="navbar.css">
+
+    <!-- Font Awesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="glass-bg"></div>
+
+    <!-- Header -->
+    <header>
+
+        <nav class="navbar" aria-label="Main navigation">
+      <div class="logo"><a href="index.html">FarmHub 🌱</a></div>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="farmer.html">Farmers</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <a href="cart.html" id="cart-btn" aria-label="Shopping cart">🛒 Cart (<span id="cart-count">0</span>)</a>
+      </div>
+    </nav>
+
+        <!-- Hero Section -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <h1>
+                    Fresh Marketplace, <br>
+                    Handpicked for You
+                </h1>
+
+                <p>
+                    Where
+                    <span class="highlight">farmers</span>
+                    and
+                    <span class="highlight">kirana stores</span>
+                    meet – Explore
+                    <span class="typewriter"></span>
+                </p>
+
+                <a class="cta pulse" href="categories.html">
+                    🛍 Start Shopping
+                </a>
+
+            </div>
+
+            <div class="hero-images">
+                <img src="home/homeTop1.png" alt="Tomatoes">
+                <img src="home/homeTop2.png" alt="Spinach">
+                <img src="home/homeTop3.png" alt="Mangoes">
+            </div>
+
+        </section>
+
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+
+        <!-- About Section -->
+        <section id="about" class="section glass">
+
+            <h2 class="section-title">👩‍🌾 About Us</h2>
+
+            <p>
+                Farm fresh, straight to your door.
+                Meet the local farmers behind your food and enjoy the freshest seasonal produce—while supporting rural communities with every basket.
+            </p>
+
+        </section>
+
+        <!-- Testimonials -->
+        <section id="testimonials" class="section">
+
+            <h2 class="section-title">💬 What People Say</h2>
+
+            <div class="testimonial-cards" id="customer-testimonial-list">
+
+            </div>
+
+            <div class="testimonial-feedback">
+                <p id="testimonial-load-message" class="testimonial-status" role="status" aria-live="polite"></p>
+                <form id="testimonial-form" class="testimonial-form" hidden>
+                    <label for="testimonial-comment">Share your experience</label>
+                    <textarea id="testimonial-comment" name="comment" maxlength="500" minlength="3" rows="3" placeholder="What did you enjoy about FarmHub?" required></textarea>
+                    <div class="testimonial-form-footer">
+                        <span id="testimonial-char-count">0 / 500</span>
+                        <button type="submit" id="testimonial-submit">Post comment</button>
+                    </div>
+                    <p id="testimonial-message" class="testimonial-message" role="status" aria-live="polite"></p>
+                </form>
+                <p id="testimonial-signin" class="testimonial-signin" hidden></p>
+            </div>
+
+        </section>
+
+        <!-- Newsletter signup -->
+        <section id="newsletter" class="section glass">
+            <h2 class="section-title">📩 Stay Updated</h2>
+            <p>Get the latest offers &amp; fresh arrivals delivered to your inbox.</p>
+
+            <form class="newsletter-form" id="newsletterForm">
+                <input
+                    type="email"
+                    id="newsletterEmail"
+                    name="email"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required
+                >
+                <button type="submit" id="subscribeBtn">Subscribe</button>
+            </form>
+
+            <p id="newsletterMessage" class="newsletter-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <dialog id="subscribeLoginDialog" class="subscribe-login-dialog" aria-labelledby="subscribe-login-title">
+            <h2 id="subscribe-login-title">Log in to subscribe</h2>
+            <p>Please log in to your FarmHub account before subscribing to updates.</p>
+            <div class="subscribe-login-actions">
+                <button type="button" id="closeSubscribeLoginDialog">Cancel</button>
+                <a href="login.html">Log in</a>
+            </div>
+        </dialog>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+
+        <div class="footer-content">
+
+            <p>&copy; FarmHub🌱 Rural India, Online.</p>
+
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a> |
+                <a href="#">Terms</a> |
+                <a href="#contact">Contact</a>
+            </div>
+
+            <div class="social-icons">
+                <a href="#">📘</a>
+                <a href="#">🐦</a>
+                <a href="#">📸</a>
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/7.14.1-0/firebase.js"></script>
+        <script src="product.js?v=20261122"></script>
+        <script src="newsletter.js?v=login-required-1"></script>
+        <script src="./auth-navbar.js?v=cart-login-required-1"></script>
+        <script src="./testimonials.js?v=customer-comments-1"></script>
+
+</body>
+</html>

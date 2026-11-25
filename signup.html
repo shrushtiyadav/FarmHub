@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FarmHub | Create Account</title>
+    <link rel="stylesheet" href="signup.css?v=signup-password-eye-3">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <main class="signup-container">
+        <a href="index.html" class="logo">FarmHub 🌱</a>
+
+        <h2>Create Your Account</h2>
+        <p class="subtitle">Join FarmHub and connect with your local community.</p>
+
+        <form id="signupForm">
+            <label for="name">Full Name</label>
+            <input
+                type="text"
+                id="name"
+                placeholder="Enter your full name"
+                required
+            >
+
+            <label for="username">Username</label>
+            <input
+                type="text"
+                id="username"
+                placeholder="Choose a username"
+                required
+            >
+
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label for="password">Password</label>
+            <div class="signup-password-field">
+                <input
+                    type="password"
+                    id="password"
+                    autocomplete="new-password"
+                    placeholder="Create a password"
+                    minlength="8"
+                    required
+                >
+                <button type="button" class="signup-toggle-password" id="toggleSignupPassword" aria-label="Show password" aria-pressed="false" title="Show password">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="2" />
+                        <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2" />
+                        <path class="signup-password-eye-slash" d="m4 4 16 16" fill="none" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                </button>
+            </div>
+
+            <label for="role">Register As</label>
+            <select id="role" required>
+                <option value="customer">Customer</option>
+                <option value="farmer">Farmer / Seller</option>
+            </select>
+
+            <div id="farmerFields" hidden>
+                <label for="location">Farm Location</label>
+                <input
+                    type="text"
+                    id="location"
+                    placeholder="e.g. Nashik, Maharashtra"
+                >
+
+                <label for="categories">Products You Sell</label>
+                <select id="categories">
+                    <option value="">Select your main category</option>
+                    <option value="Vegetables">Vegetables</option>
+                    <option value="Fruits">Fruits</option>
+                    <option value="Grains">Grains and Pulses</option>
+                    <option value="Dairy">Dairy Products</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <button type="submit" id="signupButton">Create Account</button>
+
+            <p id="message" role="status" aria-live="polite"></p>
+        </form>
+
+        <p class="login-link">
+            Already have an account?
+            <a href="login.html">Log in</a>
+        </p>
+    </main>
+
+    <script src="signup.js?v=signup-password-eye-1"></script>
+</body>
+</html>

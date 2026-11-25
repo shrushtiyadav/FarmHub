@@ -1,0 +1,155 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+    background: linear-gradient(135deg, #f8fff8, #e6f7f0);
+    color: #333;
+}
+
+.signup-container {
+    width: 100%;
+    max-width: 470px;
+    padding: 35px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(32, 91, 55, 0.13);
+}
+
+.logo {
+    display: block;
+    margin-bottom: 20px;
+    color: #2c7a4b;
+    text-align: center;
+    text-decoration: none;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+h2 {
+    color: #2c7a4b;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #666;
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+form label {
+    display: block;
+    margin: 15px 0 7px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+form input,
+form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d5dfd7;
+    border-radius: 9px;
+    background: #fff;
+    font-size: 14px;
+}
+
+form input:focus,
+form select:focus {
+    outline: 2px solid #b4d9bf;
+    border-color: #2c7a4b;
+}
+
+.signup-password-field {
+    position: relative;
+}
+
+.signup-toggle-password {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: grid;
+    width: 44px;
+    height: 100%;
+    padding: 0;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #287849;
+    cursor: pointer;
+}
+
+.signup-toggle-password:hover,
+.signup-toggle-password:focus-visible {
+    background: rgba(40, 120, 73, .1);
+    outline: none;
+}
+
+.signup-toggle-password svg { width: 20px; height: 20px; }
+.signup-toggle-password.is-visible .signup-password-eye-slash { display: none; }
+
+#signupButton {
+    width: 100%;
+    margin-top: 25px;
+    padding: 13px;
+    border: none;
+    border-radius: 9px;
+    background: #2c7a4b;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#signupButton:hover {
+    background: #256f42;
+}
+
+#signupButton:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+#message {
+    margin-top: 15px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.login-link {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.login-link a {
+    color: #2c7a4b;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 480px) {
+    .signup-container {
+        padding: 25px 20px;
+    }
+}

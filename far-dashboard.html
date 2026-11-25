@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FarmHub | Farmer Dashboard</title>
+
+    <link rel="stylesheet" href="farmers.css">
+  <link rel="stylesheet" href="navbar.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f5fbf6;
+        }
+
+        .dashboard-container {
+            max-width: 850px;
+            margin: 45px auto;
+            padding: 30px;
+        }
+
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .dashboard-header h1 {
+            color: #2c7a4b;
+            margin-bottom: 10px;
+        }
+
+        .product-form {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d5e4d9;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        .product-photo-upload { border: 1px dashed #9ebda5 !important; background: #f7fbf7; }
+        .photo-hint { margin: 7px 0 0; color: #69766c; font-size: 13px; }
+        #productPhotoPreview { display: none; width: min(100%, 340px); aspect-ratio: 16 / 10; margin-top: 14px; border-radius: 14px; object-fit: cover; border: 1px solid #d9e8dc; }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: #2c7a4b;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #205e39;
+        }
+
+        #message {
+            margin-top: 18px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #2c7a4b;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media (max-width: 600px) {
+            .dashboard-container {
+                margin: 20px auto;
+                padding: 15px;
+            }
+
+            .product-form {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+    <nav class="navbar" aria-label="Main navigation">
+      <div class="logo"><a href="index.html">FarmHub 🌱</a></div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="farmer.html" class="active">Farmers</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <a href="cart.html" id="cart-btn" aria-label="Shopping cart">🛒 Cart (<span id="cart-count">0</span>)</a>
+      </div>
+    </nav>
+</header>
+
+    <main class="dashboard-container">
+
+        <div class="dashboard-header">
+            <h1>🌾 Farmer Dashboard</h1>
+            <p>Add your products and share your harvest with customers.</p>
+        </div>
+
+        <form id="productForm" class="product-form">
+
+            <div class="form-group">
+                <label for="productName">Product Name</label>
+                <input
+                    type="text"
+                    id="productName"
+                    placeholder="Example: Fresh Tomatoes"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="productImage">Product Photo</label>
+                <input class="product-photo-upload" type="file" id="productImage" accept="image/jpeg,image/png,image/webp" required>
+                <p class="photo-hint">Upload a clear photo so customers can see your product quality. JPG, PNG, or WEBP · up to 5 MB.</p>
+                <img id="productPhotoPreview" alt="Preview of the product photo">
+            </div>
+
+            <div class="form-group">
+                <label for="category">Category</label>
+                <select id="category" required>
+                    <option value="">Select category</option>
+                    <option value="Vegetables">Vegetables</option>
+                    <option value="Fruits">Fruits</option>
+                    <option value="Grains">Grains</option>
+                    <option value="Dairy">Dairy</option>
+                    <option value="Snacks &amp; Beverages">Snacks &amp; Beverages</option>
+                    <option value="Spices">Spices</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="price">Price (₹ per kg)</label>
+                <input
+                    type="number"
+                    id="price"
+                    min="0.01"
+                    step="0.01"
+                    placeholder="Example: 30"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="quantity">Available Quantity</label>
+                <input
+                    type="number"
+                    id="quantity"
+                    min="0.01"
+                    step="0.01"
+                    placeholder="Example: 50"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="unit">Unit of Measurement</label>
+                <select id="unit" required>
+                    <option value="">Select unit</option>
+                    <option value="kg">Kilograms (kg)</option>
+                    <option value="dozen">Dozen</option>
+                    <option value="litre">Litres</option>
+                    <option value="piece">quintal</option>
+                    <option value="packet">ton</option>
+                </select>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Add Product
+            </button>
+
+            <p id="message" role="status"></p>
+
+        </form>
+
+        <a href="farmer.html" class="back-link">
+            ← Back to Farmers Directory
+        </a>
+
+    </main>
+
+<script src="./auth-navbar.js"></script>
+<script>
+    const form = document.getElementById("productForm");
+    const message = document.getElementById("message");
+    const submitButton = form.querySelector(".submit-btn");
+    const productImageInput = document.getElementById("productImage");
+    const productPhotoPreview = document.getElementById("productPhotoPreview");
+    let productPhotoPreviewUrl = "";
+
+    productImageInput.addEventListener("change", () => {
+        if (productPhotoPreviewUrl) URL.revokeObjectURL(productPhotoPreviewUrl);
+        const file = productImageInput.files[0];
+        if (!file) {
+            productPhotoPreview.removeAttribute("src");
+            productPhotoPreview.style.display = "none";
+            return;
+        }
+        productPhotoPreviewUrl = URL.createObjectURL(file);
+        productPhotoPreview.src = productPhotoPreviewUrl;
+        productPhotoPreview.style.display = "block";
+    });
+    
+    form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+    
+        // The login endpoint should save the returned user in localStorage.
+        const savedUser = localStorage.getItem("loggedInUser");
+    
+        if (!savedUser) {
+            message.style.color = "red";
+            message.textContent = "Please log in before adding products.";
+            return;
+        }
+    
+        let user;
+    
+        try {
+            user = JSON.parse(savedUser);
+        } catch {
+            message.style.color = "red";
+            message.textContent = "Invalid login information. Please log in again.";
+            return;
+        }
+    
+        if (!user.id || user.role !== "farmer") {
+            message.style.color = "red";
+            message.textContent = "Please log in using a farmer account.";
+            return;
+        }
+    
+        const product = {
+            farmerId: user.id,
+            name: document.getElementById("productName").value.trim(),
+            category: document.getElementById("category").value,
+            price: Number(document.getElementById("price").value),
+            quantity: Number(document.getElementById("quantity").value),
+            unit: document.getElementById("unit").value
+        };
+
+        const productImage = productImageInput.files[0];
+        if (!productImage || !["image/jpeg", "image/png", "image/webp"].includes(productImage.type)) {
+            message.style.color = "red";
+            message.textContent = "Please upload a JPG, PNG, or WEBP product photo.";
+            return;
+        }
+        if (productImage.size > 5 * 1024 * 1024) {
+            message.style.color = "red";
+            message.textContent = "Product photos must be 5 MB or smaller.";
+            return;
+        }
+    
+        message.style.color = "#555";
+        message.textContent = "Saving product...";
+        submitButton.disabled = true;
+        submitButton.textContent = "Saving Product…";
+    
+        try {
+            const formData = new FormData();
+            Object.entries(product).forEach(([key, value]) => formData.append(key, value));
+            formData.append("productImage", productImage);
+
+            const response = await fetch("http://localhost:5001/api/products", {
+                method: "POST",
+                body: formData
+            });
+    
+            const responseText = await response.text();
+            let result;
+            try {
+                result = JSON.parse(responseText);
+            } catch {
+                throw new Error(responseText || "The server returned an unreadable response. Restart the backend and try again.");
+            }
+    
+            if (!response.ok) {
+                throw new Error(result.message || "Could not save product.");
+            }
+    
+            message.style.color = "green";
+            message.textContent = "Product added successfully! 🌱";
+            window.location.assign("index.html");
+    
+            form.reset();
+            if (productPhotoPreviewUrl) URL.revokeObjectURL(productPhotoPreviewUrl);
+            productPhotoPreviewUrl = "";
+            productPhotoPreview.removeAttribute("src");
+            productPhotoPreview.style.display = "none";
+    
+        } catch (error) {
+            console.error("Add product error:", error);
+            message.style.color = "red";
+            message.textContent = error.message;
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = "Add Product";
+        }
+    });
+    </script>
+</body>
+</html>

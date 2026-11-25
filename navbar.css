@@ -1,0 +1,191 @@
+/* FarmHub shared navigation */
+body > header {
+  display: block;
+  position: relative;
+  z-index: 1000;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  text-align: initial;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 74px;
+  padding: 9px clamp(18px, 3vw, 42px);
+  border-radius: 0 0 16px 16px;
+  background: #256f42;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar .logo {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.navbar .logo a {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+}
+
+.navbar .nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 1.8vw, 25px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navbar .nav-links a {
+  color: #fff;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 160ms ease;
+}
+
+.navbar .nav-links a:hover,
+.navbar .nav-links a.active {
+  color: #ffd166;
+}
+
+.navbar .nav-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+.navbar .nav-right > #cart-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  margin: 0;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 30px;
+  background: #ffd166;
+  color: #256f42;
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.navbar .nav-right > #cart-btn:hover {
+  background: #ffbf3f;
+  transform: translateY(-1px);
+}
+
+.navbar .nav-right > a.account-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 7px 13px;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 24px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.profile-container {
+  position: relative;
+  z-index: 1001;
+  display: inline-flex;
+  margin-left: 4px;
+}
+
+.profile-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 4px solid rgba(255,255,255,.38);
+  border-radius: 50%;
+  background: #8c9b96;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.profile-dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 14px);
+  right: 0;
+  z-index: 1100;
+  width: min(360px, calc(100vw - 32px));
+  overflow: hidden;
+  border: 1px solid rgba(35,91,58,.12);
+  border-radius: 20px;
+  background: #fff;
+  color: #263c31;
+  font-family: 'Poppins', sans-serif;
+  box-shadow: 0 18px 48px rgba(20,48,32,.22);
+}
+
+.profile-dropdown.show-dropdown { display: block; }
+.profile-header { padding: 22px 20px 18px; background: linear-gradient(145deg,#f4faf4,#eaf4ec); text-align: center; }
+.profile-avatar { display:flex; align-items:center; justify-content:center; margin:0 auto 14px; border-radius:50%; background:#267348; color:#fff; font-size:32px; font-weight:700; }
+.profile-header h2 { margin:6px 0 3px; color:#245b3a; font-size:19px; overflow-wrap:anywhere; }
+.profile-header p { margin:0; color:#777; font-size:13px; overflow-wrap:anywhere; }
+.profile-dropdown > .manage-account { display:block; margin:0 16px 12px; padding:11px 14px; border:1px solid rgba(38,115,72,.18); border-radius:12px; background:#267348; color:#fff; text-align:center; text-decoration:none; font-size:14px; font-weight:600; }
+.profile-menu { padding:6px 10px; border-top:1px solid #edf0ed; }
+.profile-dropdown .profile-menu-link { display:flex; align-items:center; min-height:44px; padding:10px 12px; border-radius:10px; color:#34443a; text-decoration:none; font-size:14px; }
+.profile-dropdown .profile-menu-link:hover { background:#edf5ee; }
+.profile-dropdown > .profile-logout { display:block; width:100%; padding:13px 20px; border:0; border-top:1px solid #edf0ed; background:#fff; color:#9d4545; text-align:center; font-size:14px; font-weight:600; cursor:pointer; }
+
+.farmhub-login-required-dialog { width:min(420px, calc(100% - 32px)); margin:auto; padding:26px; border:1px solid #dce9df; border-radius:20px; color:#29362e; font-family:Poppins, Arial, sans-serif; box-shadow:0 20px 55px rgba(25,68,40,.2); }
+.farmhub-login-required-dialog::backdrop { background:rgba(20,35,25,.58); }
+.farmhub-login-required-dialog h2 { margin:0 0 8px; color:#245b3a; font-size:22px; }
+.farmhub-login-required-dialog p { margin:0; color:#68756c; font-size:14px; line-height:1.6; }
+.farmhub-login-actions { display:flex; justify-content:flex-end; gap:10px; margin-top:22px; }
+.farmhub-login-actions button, .farmhub-login-actions a { display:inline-flex; align-items:center; justify-content:center; min-height:42px; border-radius:999px; padding:9px 17px; font:inherit; font-weight:600; text-decoration:none; cursor:pointer; }
+.farmhub-login-actions button { border:1px solid #d5e2d8; background:#fff; color:#34443a; }
+.farmhub-login-actions a { border:0; background:#287849; color:#fff; }
+
+@media (max-width: 1100px) {
+  .navbar { flex-wrap: wrap; justify-content: center; gap: 16px 28px; }
+  .navbar .nav-links { order: 3; width: 100%; }
+}
+
+@media (max-width: 600px) {
+  .navbar { padding: 9px 14px; gap: 12px; }
+  .navbar .logo { font-size: 30px; }
+  .navbar .nav-links { flex-wrap: wrap; gap: 8px 14px; }
+  .navbar .nav-links a { font-size: 14px; }
+  .navbar .nav-right { gap: 8px; }
+  .navbar .nav-right > #cart-btn { min-height: 38px; padding: 7px 12px; font-size: 14px; }
+  .navbar .nav-right > a.account-link { min-height: 36px; padding: 6px 10px; font-size: 13px; }
+  .profile-icon { width: 38px; height: 38px; }
+}

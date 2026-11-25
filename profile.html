@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My FarmHub Account</title>
+
+    <link rel="stylesheet" href="./style.css">
+
+    <style>
+        :root { --profile-green: #246b35; --profile-dark: #1d5536; --profile-pale: #edf7ef; }
+        body { background: radial-gradient(ellipse at 50% -15%, #e4f4e8 0, #f5faf6 58%, #f0f6f1 100%); }
+        .profile-page {
+            width: min(960px, calc(100% - 36px));
+            margin: 42px auto 64px;
+            padding: clamp(24px, 5vw, 52px);
+            background: rgba(255,255,255,.97);
+            border: 1px solid #e1ece3;
+            border-radius: 28px;
+            box-shadow: 0 20px 55px rgba(25, 76, 43, .11);
+        }
+
+        .profile-page h1 {
+            text-align: center;
+            color: var(--profile-dark);
+            font-size: clamp(30px, 4vw, 42px);
+            letter-spacing: -1px;
+            margin: 0;
+        }
+
+        .profile-subtitle { margin: 10px 0 0; color: #718077; text-align: center; }
+
+        .profile-photo-section {
+            text-align: center;
+            margin: 30px auto 34px;
+            padding: 28px 18px 22px;
+            max-width: 580px;
+            border: 1px solid #e3eee5;
+            border-radius: 22px;
+            background: linear-gradient(145deg, #f7fbf7, #edf7ef);
+        }
+
+        #profileAvatar {
+            width: 116px;
+            height: 116px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #287849, #1d5536);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 46px;
+            font-weight: bold;
+            margin: auto;
+            box-shadow: 0 8px 22px rgba(36,107,53,.2);
+            border: 4px solid white;
+            overflow: hidden;
+        }
+
+        #profileAvatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-photo-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .profile-photo-actions button {
+            padding: 12px 18px;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            background: var(--profile-green);
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+        }
+
+        .profile-photo-actions button:hover:not(:disabled) {
+            background: var(--profile-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 14px rgba(29,85,54,.17);
+        }
+
+        .profile-photo-actions #removePhotoBtn {
+            background: #fff;
+            color: #a33c3c;
+            border: 1px solid #efc9c7;
+        }
+
+        .profile-photo-actions #removePhotoBtn:hover:not(:disabled) {
+            background: #fff3f3;
+        }
+
+        .profile-photo-actions button:disabled {
+            opacity: 0.55;
+            cursor: wait;
+        }
+
+        .photo-help {
+            margin: 8px 0 0;
+            color: #666;
+            font-size: 13px;
+        }
+
+        .profile-form label {
+            display: block;
+            margin-top: 15px;
+            font-weight: 700;
+            color: #3d4a41;
+        }
+
+        .profile-form input {
+            width: 100%;
+            padding: 14px 15px;
+            margin-top: 7px;
+            border: 1px solid #d7e2d9;
+            border-radius: 12px;
+            box-sizing: border-box;
+            background: #fff;
+            color: #26372c;
+            font: inherit;
+            transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+        }
+
+        .profile-form input:disabled {
+            background: #f3f6f3;
+            color: #69756c;
+            cursor: not-allowed;
+        }
+
+        .profile-form input:not(:disabled):focus {
+            outline: none;
+            border-color: #4c9a62;
+            box-shadow: 0 0 0 4px rgba(76,154,98,.13);
+        }
+
+        .profile-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 22px; }
+        .field-group { min-width: 0; }
+        .field-group:last-child { grid-column: 1 / -1; }
+
+        .profile-actions {
+            margin-top: 28px;
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            padding-top: 22px;
+            border-top: 1px solid #e8eee9;
+        }
+
+        .profile-actions button {
+            padding: 14px 24px;
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            font: inherit;
+            font-weight: 700;
+        }
+
+        #saveBtn {
+            background: var(--profile-green);
+            color: white;
+            box-shadow: 0 8px 18px rgba(36,107,53,.2);
+            transition: transform .16s ease, background .16s ease;
+        }
+
+        #saveBtn:hover:not(:disabled) { background: var(--profile-dark); transform: translateY(-1px); }
+        #saveBtn:disabled { opacity: .65; cursor: wait; }
+
+        #cancelBtn {
+            background: #ddd;
+        }
+
+        #profileMessage {
+            text-align: center;
+            margin-top: 15px;
+            min-height: 20px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 640px) {
+            .profile-page { width: min(100% - 24px, 960px); margin: 20px auto 40px; padding: 24px 18px; border-radius: 22px; }
+            .profile-fields { grid-template-columns: 1fr; }
+            .field-group:last-child { grid-column: auto; }
+            .profile-actions { justify-content: stretch; }
+            .profile-actions button { flex: 1; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="profile-page">
+
+        <h1>My FarmHub Account</h1>
+        <p class="profile-subtitle">Keep your details up to date for a smoother FarmHub experience.</p>
+
+        <div class="profile-photo-section">
+
+            <div id="profileAvatar">U</div>
+
+            <input type="file" id="profileImageInput" accept="image/png,image/jpeg,image/webp" hidden>
+            <div class="profile-photo-actions">
+                <button type="button" id="uploadPhotoBtn">Upload / Change Photo</button>
+                <button type="button" id="removePhotoBtn">Remove Photo</button>
+            </div>
+            <p class="photo-help">Choose a JPG, PNG, or WEBP image up to 2 MB.</p>
+
+        </div>
+
+        <form id="profileForm" class="profile-form">
+            <div class="profile-fields">
+                <div class="field-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="field-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" autocomplete="username" minlength="3" maxlength="30" required>
+                </div>
+                <div class="field-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" autocomplete="email" required>
+                </div>
+                <div class="field-group">
+                    <label for="role">Role</label>
+                    <input type="text" id="role" disabled>
+                </div>
+                <div class="field-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="text" id="phone" autocomplete="tel">
+                </div>
+                <div class="field-group">
+                    <label for="address">Address</label>
+                    <input type="text" id="address" autocomplete="street-address">
+                </div>
+            </div>
+
+            <div class="profile-actions">
+                <button type="submit" id="saveBtn">Save Changes</button>
+            </div>
+
+        </form>
+
+        <p id="profileMessage"></p>
+
+    </div>
+
+    <script src="./auth-navbar.js"></script>
+    <script src="./profile.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,8 @@
+.env
+backend/node_modules/
+backend/uploads/
+
+.DS_Store
+
+.DS_Store
+\ profile.js

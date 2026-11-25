@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmHub | My Products</title>
+    <link rel="stylesheet" href="navbar.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --green: #287849; --deep: #1d5536; --pale: #edf7ef; --ink: #29362e; }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #f4f8f4; color: var(--ink); font-family: Poppins, Arial, sans-serif; }
+        .products-page { width: min(1120px, calc(100% - 36px)); margin: 42px auto 70px; }
+        .products-heading { margin-bottom: 26px; }
+        .products-heading h1 { margin: 0; color: var(--green); font-size: clamp(30px, 4vw, 42px); }
+        .products-heading p { margin: 8px 0 0; color: #68756c; }
+        .products-summary { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 22px; }
+        .summary-card { min-width: 190px; padding: 16px 20px; border: 1px solid #e2ece4; border-radius: 15px; background: white; box-shadow: 0 8px 24px rgba(28,73,45,.06); }
+        .summary-card span { display: block; color: #68756c; font-size: 13px; }
+        .summary-card strong { display: block; margin-top: 3px; color: var(--deep); font-size: 21px; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+        .product-card { overflow: hidden; border: 1px solid #e2ece4; border-radius: 18px; background: white; box-shadow: 0 8px 24px rgba(28,73,45,.06); }
+        .product-photo { display: block; width: 100%; height: 190px; object-fit: cover; background: var(--pale); }
+        .product-photo-placeholder { display: grid; place-items: center; font-size: 42px; }
+        .product-details { padding: 17px; }
+        .product-details h2 { margin: 0 0 8px; color: var(--deep); font-size: 20px; text-transform: capitalize; }
+        .product-details p { margin: 5px 0; color: #626e65; font-size: 14px; }
+        .product-price { margin-top: 12px !important; color: var(--green) !important; font-size: 18px !important; font-weight: 700; }
+        .product-stock { display: inline-flex; margin-top: 8px; padding: 6px 10px; border-radius: 999px; background: var(--pale); color: var(--deep); font-size: 12px; font-weight: 700; }
+        .product-stock.out-of-stock { background: #fff0ef; color: #a43d35; }
+        .product-actions { padding: 0 17px 17px; }
+        .edit-product-button, .save-product-button { border: 0; border-radius: 10px; background: var(--green); color: white; cursor: pointer; font: inherit; font-weight: 700; padding: 10px 16px; }
+        .edit-product-button:hover, .save-product-button:hover { background: var(--deep); }
+        .product-dialog { width: min(560px, calc(100% - 28px)); max-height: calc(100vh - 32px); overflow-y: auto; border: 1px solid #e2ece4; border-radius: 18px; padding: 24px; color: var(--ink); font-family: inherit; }
+        .product-dialog::backdrop { background: rgba(19, 37, 26, .55); }
+        .product-dialog h2 { margin: 0 0 18px; color: var(--deep); }
+        .edit-form { display: grid; gap: 13px; }
+        .edit-form label { display: grid; gap: 5px; font-size: 14px; font-weight: 600; }
+        .edit-form input { width: 100%; min-height: 44px; border: 1px solid #cbdccf; border-radius: 9px; padding: 9px 11px; font: inherit; }
+        .edit-form input[type="file"] { padding: 8px; }
+        .edit-photo-preview { width: 100%; max-height: 190px; object-fit: cover; border-radius: 10px; background: var(--pale); }
+        .dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 5px; }
+        .cancel-edit-button { border: 1px solid #cbdccf; border-radius: 10px; background: white; color: var(--ink); cursor: pointer; font: inherit; padding: 10px 16px; }
+        .edit-message { min-height: 20px; margin: 0; color: #a43d35; font-size: 13px; }
+        .state-card { padding: 36px 22px; border-radius: 18px; background: white; text-align: center; box-shadow: 0 8px 24px rgba(28,73,45,.06); }
+        .state-card h2 { margin: 0 0 8px; color: var(--deep); }
+        .state-card p { margin: 0; color: #68756c; }
+        .back-link { display: inline-flex; margin-top: 24px; color: var(--green); font-weight: 700; text-decoration: none; }
+        @media (max-width: 600px) { .products-page { margin-top: 28px; } .product-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar" aria-label="Main navigation">
+            <div class="logo"><a href="index.html">FarmHub 🌱</a></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="farmer.html">Farmers</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-right"><a href="cart.html" id="cart-btn">🛒 Cart (<span id="cart-count">0</span>)</a></div>
+        </nav>
+    </header>
+    <main class="products-page">
+        <div class="products-heading">
+            <h1>🌾 My Products &amp; Inventory</h1>
+            <p>Stock decreases when you accept an order. Pending orders and cancellations do not change the available quantity.</p>
+        </div>
+        <section class="products-summary" id="products-summary" aria-label="Your product summary" hidden></section>
+        <div class="state-card" id="products-state" role="status">Loading your products…</div>
+        <section class="product-grid" id="products-grid" aria-label="Your uploaded products" hidden></section>
+        <a class="back-link" href="index.html">← Back to Home</a>
+    </main>
+    <dialog class="product-dialog" id="product-edit-dialog" aria-labelledby="edit-dialog-title">
+        <h2 id="edit-dialog-title">Edit product</h2>
+        <form class="edit-form" id="product-edit-form">
+            <input type="hidden" name="productId">
+            <label>Product name<input name="name" required maxlength="100"></label>
+            <label>Category<input name="category" required maxlength="60"></label>
+            <label>Price (₹)<input name="price" type="number" min="0.01" step="0.01" required></label>
+            <label>Available quantity<input name="quantity" type="number" min="0" step="any" required></label>
+            <label>Unit<input name="unit" required maxlength="30"></label>
+            <label>Product photo (optional)<input name="productImage" type="file" accept="image/jpeg,image/png,image/webp"></label>
+            <img class="edit-photo-preview" id="edit-photo-preview" alt="Current product photo" hidden>
+            <p class="edit-message" id="edit-message" role="status"></p>
+            <div class="dialog-actions"><button class="cancel-edit-button" type="button" id="cancel-edit">Cancel</button><button class="save-product-button" type="submit">Save changes</button></div>
+        </form>
+    </dialog>
+    <script src="./auth-navbar.js?v=20261122-products"></script>
+    <script src="./farmer-products.js?v=remaining-stock-2"></script>
+</body>
+</html>

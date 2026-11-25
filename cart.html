@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmHub | Shopping Cart</title>
+    <link rel="stylesheet" href="cart.css">
+    <link rel="stylesheet" href="navbar.css">
+
+    <style>
+        :root {
+            color-scheme: light;
+            --farm-green: #267647;
+            --farm-deep: #1d5636;
+            --farm-pale: #edf7ef;
+            --farm-line: #dcebe0;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: radial-gradient(ellipse at 50% -18%, #e1f2e5 0, #f6faf7 52%, #f3f7f4 100%);
+            color: #29362e;
+            font-family: Arial, sans-serif;
+        }
+
+        .cart-container {
+            width: min(1120px, calc(100% - 40px));
+            margin: 34px auto 64px;
+            padding: 0;
+        }
+
+        .cart-container h1 {
+            margin: 0 0 24px;
+            color: var(--farm-deep);
+            text-align: center;
+            font-size: clamp(30px, 4vw, 44px);
+            letter-spacing: -1.4px;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            grid-template-areas: "name remove" "seller remove" "price controls" "quantity controls" "subtotal controls";
+            align-items: center;
+            column-gap: 24px;
+            background: rgba(255,255,255,.96);
+            padding: 26px 30px;
+            margin: 18px 0;
+            border: 1px solid rgba(220, 235, 224, .95);
+            border-radius: 22px;
+            box-shadow: 0 12px 32px rgba(27, 74, 45, .08);
+            transition: transform 180ms ease, box-shadow 180ms ease;
+        }
+
+        .cart-item:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(27, 74, 45, .12); }
+
+        .cart-item h3 {
+            grid-area: name;
+            margin: 0 0 8px;
+            color: var(--farm-green);
+            font-size: 25px;
+            text-transform: capitalize;
+        }
+
+        .cart-item p { margin: 5px 0; color: #58645c; font-size: 16px; }
+        .cart-item p:nth-of-type(1) { grid-area: seller; }
+        .cart-item p:nth-of-type(2) { grid-area: price; }
+        .cart-item p:nth-of-type(3) { grid-area: quantity; }
+        .cart-item p:nth-of-type(4) { grid-area: subtotal; color: var(--farm-deep); font-weight: 700; }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            grid-area: controls;
+            gap: 10px;
+            margin: 0;
+            padding: 7px;
+            border: 1px solid var(--farm-line);
+            border-radius: 999px;
+            background: #f8fbf8;
+        }
+
+        .quantity-controls button,
+        .remove-item,
+        .cart-summary button {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            font: inherit;
+            font-weight: 700;
+            transition: transform 150ms ease, filter 150ms ease;
+        }
+
+        .quantity-controls button:hover, .remove-item:hover, .cart-summary button:hover { transform: translateY(-1px); filter: brightness(.96); }
+        .quantity-controls span { min-width: 24px; text-align: center; font-weight: 700; }
+
+        .quantity-controls button,
+        #checkout-btn {
+            background: var(--farm-green);
+            color: white;
+        }
+
+        .remove-item,
+        #clear-cart {
+            background: #fff1ef;
+            color: #c6423e;
+            border: 1px solid #f5d1ce;
+        }
+
+        .remove-item { grid-area: remove; align-self: start; }
+
+        #clear-cart {
+            background: #fff1ef;
+            color: #c6423e;
+        }
+
+        .cart-summary {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 12px 24px;
+            background: linear-gradient(135deg, #fff 0%, #f7fbf7 100%);
+            padding: 28px 30px;
+            border: 1px solid var(--farm-line);
+            border-radius: 22px;
+            margin-top: 25px;
+            box-shadow: 0 12px 32px rgba(27, 74, 45, .08);
+        }
+
+        .cart-summary h2 { grid-column: 1 / -1; margin: 0; font-size: 25px; }
+        .cart-summary p { margin: 0; color: #58645c; }
+        .cart-summary h3 { margin: 0; text-align: right; font-size: 25px; }
+        .cart-summary button { margin-top: 8px; padding: 13px 20px; }
+
+        .cart-summary h2,
+        .cart-summary h3 {
+            color: var(--farm-green);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 22px;
+            padding: 12px 20px;
+            border: 1px solid #c7dfce;
+            border-radius: 999px;
+            background: #ffffff;
+            color: #246b43;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 5px 16px rgba(28, 91, 54, 0.09);
+            transition: transform 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+        }
+
+        .back-link:hover {
+            background: #eaf6ed;
+            box-shadow: 0 8px 20px rgba(28, 91, 54, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .back-link:focus-visible {
+            outline: 3px solid #f5bd3f;
+            outline-offset: 3px;
+        }
+
+        #cart-items > p { padding: 30px; text-align: center; color: #58645c; background: #fff; border: 1px solid var(--farm-line); border-radius: 20px; }
+
+        @media (max-width: 640px) {
+            .cart-container { width: min(100% - 28px, 1120px); margin-top: 24px; }
+            .cart-item { grid-template-columns: 1fr; grid-template-areas: "name" "seller" "price" "quantity" "subtotal" "controls" "remove"; gap: 7px; padding: 22px; }
+            .quantity-controls { justify-self: start; margin-top: 8px; }
+            .remove-item { justify-self: start; margin-top: 4px; }
+            .cart-summary { grid-template-columns: 1fr; padding: 23px; }
+            .cart-summary h2 { grid-column: auto; }
+            .cart-summary h3 { text-align: left; }
+            .cart-summary button { width: 100%; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="cart-container">
+
+        <h1>🛒 Your Shopping Cart</h1>
+
+        <a href="farmer.html" class="back-link">
+            <span aria-hidden="true">←</span> Continue Shopping
+        </a>
+
+        <div id="cart-items">
+            <p>Loading cart...</p>
+        </div>
+
+        <div class="cart-summary">
+            <h2>Order Summary</h2>
+
+            <p>Total Items: <span id="total-items">0</span></p>
+
+            <h3>Total Price: ₹<span id="total-price">0</span></h3>
+
+            <button id="clear-cart">Clear Cart</button>
+            <button id="checkout-btn">Proceed to Checkout</button>
+        </div>
+
+    </main>
+
+    <script src="auth-navbar.js?v=cart-login-required-1"></script>
+    <script src="cart.js?v=cart-login-required-1"></script>
+
+</body>
+</html>

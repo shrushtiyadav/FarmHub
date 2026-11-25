@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Dashboard | FarmHub</title>
+
+    <link rel="stylesheet" href="./style.css">
+
+    <style>
+        body {
+            background: #f5f8f3;
+            font-family: Arial, sans-serif;
+        }
+
+        .dashboard-container {
+            max-width: 1150px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .welcome-section {
+            background: linear-gradient(135deg, #246b35, #5b9b55);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .welcome-section img,
+        .dashboard-avatar {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid white;
+        }
+
+        .dashboard-avatar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            color: #246b35;
+            font-size: 35px;
+            font-weight: bold;
+        }
+
+        .welcome-section h1 {
+            margin: 0 0 10px;
+        }
+
+        .welcome-section p {
+            margin: 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .stat-card h3 {
+            color: #666;
+            margin-top: 0;
+        }
+
+        .stat-card h2 {
+            font-size: 32px;
+            color: #246b35;
+            margin-bottom: 0;
+        }
+
+        .dashboard-section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .dashboard-section h2 {
+            color: #246b35;
+            margin-top: 0;
+        }
+
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .quick-link {
+            display: block;
+            text-align: center;
+            padding: 20px;
+            background: #edf5eb;
+            color: #246b35;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .quick-link:hover {
+            background: #246b35;
+            color: white;
+        }
+
+        .recent-order {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .order-status {
+            font-weight: bold;
+            color: #246b35;
+        }
+
+        .view-orders {
+            display: inline-block;
+            margin-top: 15px;
+            color: #246b35;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        #dashboardMessage {
+            color: #777;
+        }
+
+        @media (max-width: 700px) {
+            .stats-grid,
+            .quick-links {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-section {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .recent-order {
+                flex-direction: column;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Welcome Section -->
+
+        <section class="welcome-section">
+
+            <div id="dashboardAvatar" class="dashboard-avatar">
+                U
+            </div>
+
+            <div>
+                <h1>Welcome, <span id="customerName">Customer</span>! 🌱</h1>
+
+                <p>
+                    Welcome to your FarmHub Customer Dashboard.
+                    Manage your orders and shopping activity here.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- Dashboard Statistics -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <h3>🛒 Total Orders</h3>
+                <h2 id="totalOrders">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>⏳ Pending Orders</h3>
+                <h2 id="pendingOrders">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>✅ Delivered Orders</h3>
+                <h2 id="deliveredOrders">0</h2>
+            </div>
+
+        </section>
+
+
+        <!-- Quick Actions -->
+
+        <section class="dashboard-section">
+
+            <h2>Quick Actions</h2>
+
+            <div class="quick-links">
+
+                <a href="index.html" class="quick-link">
+                    🛍️ Shop Products
+                </a>
+
+                <a href="my-order.html" class="quick-link">
+                    📦 My Orders
+                </a>
+
+                <a href="profile.html" class="quick-link">
+                    👤 My Profile
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Recent Orders -->
+
+        <section class="dashboard-section">
+
+            <h2>Recent Orders</h2>
+
+            <p id="dashboardMessage">
+                Loading your orders...
+            </p>
+
+            <div id="recentOrders"></div>
+
+            <a href="my-order.html" class="view-orders">
+                View All Orders →
+            </a>
+
+        </section>
+
+    </div>
+
+
+    <script src="./auth-navbar.js"></script>
+    <script src="./customer-dashboard.js?v=per-product-status-1"></script>
+
+</body>
+
+</html>

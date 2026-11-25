@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FarmHub | Categories</title>
+  <link rel="stylesheet" href="categories.css">
+  <link rel="stylesheet" href="navbar.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar" aria-label="Main navigation">
+      <div class="logo"><a href="index.html">FarmHub 🌱</a></div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="farmer.html">Farmers</a></li>
+        <li><a href="categories.html" class="active">Categories</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <a href="cart.html" id="cart-btn" aria-label="Shopping cart">🛒 Cart (<span id="cart-count">0</span>)</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>📦 Shop by Categories</h1>
+    <p>Explore a wide range of fresh products, groceries, and essentials</p>
+  </section>
+
+  <!-- Categories Grid -->
+  <main>
+    <section class="categories">
+      <a class="category-card" href="category-products.html?category=Fruits" data-category="Fruits">
+        <img src="https://content.jdmagicbox.com/comp/def_content_category/fruit-retailers/0d5fc373c6-fruit-retailers-1-oeewf.jpg" alt="Fruits">
+        <h3>Fruits</h3>
+        <p>Fresh and seasonal fruits directly from farms.</p>
+      </a>
+
+      <a class="category-card" href="category-products.html?category=Vegetables" data-category="Vegetables">
+        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&w=500&q=80" alt="Vegetables">
+        <h3>Vegetables</h3>
+        <p>Green and organic vegetables handpicked for you.</p>
+      </a>
+
+      <a class="category-card" href="category-products.html?category=Grains" data-category="Grains">
+        <img src="https://thumbs.dreamstime.com/b/grocery-grain-shop-street-chalai-bazaar-trivandrum-kerala-kerala-india-september-grocery-cereal-grains-shop-194473267.jpg" alt="Grains">
+        <h3>Grains</h3>
+        <p>Rice, wheat, pulses, and all household staples.</p>
+      </a>
+
+      <a class="category-card" href="category-products.html?category=Dairy" data-category="Dairy">
+        <img src="https://thumbs.dreamstime.com/b/shop-dairy-products-wide-choice-milky-goods-chernihiv-ukraine-august-milk-yogurts-others-produce-shelves-111429948.jpg" alt="Dairy">
+        <h3>Dairy</h3>
+        <p>Milk, paneer, butter, and other dairy products.</p>
+      </a>
+
+      <a class="category-card" href="category-products.html?category=Spices" data-category="Spices">
+        <img src="https://media.istockphoto.com/id/532239993/photo/spices-in-the-spice-souk-in-dubai.jpg?s=612x612&w=0&k=20&c=TaEW_D8YyNI7XLlYCETeXD5yWP2slyUT4cofMn8mmSw=" alt="Spices">
+        <h3>Spices</h3>
+        <p>Authentic masalas and spices for your kitchen.</p>
+      </a>
+
+      <a class="category-card" href="category-products.html?category=Other" data-category="Other">
+        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&w=500&q=80" alt="Assorted farm products">
+        <h3>Other Products</h3>
+        <p>More products from our local farmers.</p>
+      </a>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 FarmHub. 🌾 Shop Fresh, Eat Healthy.</p>
+  </footer>
+  <script src="categories.js"></script>
+  <script src="./auth-navbar.js"></script>
+</body>
+</html>

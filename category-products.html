@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FarmHub | Category Products</title>
+  <link rel="stylesheet" href="categories.css">
+  <link rel="stylesheet" href="navbar.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <nav class="navbar" aria-label="Main navigation">
+      <div class="logo"><a href="index.html">FarmHub 🌱</a></div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="farmer.html">Farmers</a></li>
+        <li><a href="categories.html" class="active">Categories</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <a href="cart.html" id="cart-btn" aria-label="Shopping cart">🛒 Cart (<span id="cart-count">0</span>)</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="category-results category-results-page">
+    <div class="category-results-heading">
+      <div>
+        <p class="eyebrow">Fresh from local farmers</p>
+        <h1 id="results-title">Loading products…</h1>
+        <p id="results-message" role="status" aria-live="polite">Finding products for this category…</p>
+      </div>
+    </div>
+    <div class="category-product-grid" id="category-products"></div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 FarmHub. 🌾 Shop Fresh, Eat Healthy.</p>
+  </footer>
+  <script src="category-products.js?v=remaining-stock-1"></script>
+  <script src="./auth-navbar.js"></script>
+</body>
+</html>

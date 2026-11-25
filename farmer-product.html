@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmHub | Farmer Products</title>
+
+    <link rel="stylesheet" href="farmers.css">
+  <link rel="stylesheet" href="navbar.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f5fbf6;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+        }
+
+        .products-container {
+            max-width: 1250px;
+            margin: 40px auto;
+            padding: 25px;
+            min-height: 450px;
+        }
+
+        .farmer-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .farmer-heading h1 {
+            color: #2c7a4b;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .farmer-heading p {
+            color: #555;
+            font-size: 17px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: transform 0.3s ease;
+            overflow: hidden;
+        }
+
+        .product-photo {
+            display: block;
+            width: calc(100% + 50px);
+            height: 190px;
+            margin: -25px -25px 20px;
+            object-fit: cover;
+            background: #edf7ef;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-card h3 {
+            color: #2c7a4b;
+            font-size: 21px;
+            margin-bottom: 15px;
+        }
+
+        .product-card p {
+            margin: 12px 0;
+            color: #555;
+            font-size: 15px;
+        }
+
+        .product-price {
+            font-size: 20px !important;
+            font-weight: 700;
+            color: #2c7a4b !important;
+        }
+
+        .stock {
+            font-weight: 600;
+        }
+
+        .empty-message {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-size: 18px;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 13px 25px;
+            background: #2c7a4b;
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .back-button:hover {
+            background: #205e39;
+        }
+
+        @media (max-width: 900px) {
+            .products-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 550px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .farmer-heading h1 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+    <nav class="navbar" aria-label="Main navigation">
+      <div class="logo"><a href="index.html">FarmHub 🌱</a></div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="farmer.html" class="active">Farmers</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <a href="cart.html" id="cart-btn" aria-label="Shopping cart">🛒 Cart (<span id="cart-count">0</span>)</a>
+      </div>
+    </nav>
+</header>
+
+    <main class="products-container">
+
+        <div class="farmer-heading">
+            <h1 id="farmerName">🌾 Farmer's Products</h1>
+            <p id="farmerDetails">Loading farmer details...</p>
+        </div>
+
+        <section class="products-grid" id="productsGrid">
+            <p class="empty-message">Loading products...</p>
+        </section>
+
+        <a href="farmer.html" class="back-button">
+            ← Back to Farmers
+        </a>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 FarmHub. 🌾 Empowering Farmers, Connecting Communities.</p>
+    </footer>
+
+    <script src="./auth-navbar.js"></script>
+    <script src="./farmer-product.js?v=remaining-stock-1"></script>
+
+</body>
+</html>

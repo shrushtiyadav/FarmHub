@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FarmHub Login</title>
+    <link rel="stylesheet" href="login.css?v=password-eye-4">
+</head>
+<body>
+
+    <div class="login-container">
+        <h2>Welcome Back <span class="wave"></span></h2>
+        <p class="subtitle">Login to continue shopping fresh!</p>
+
+        <form id="loginForm">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" required>
+            
+            <label for="password">Password</label>
+            <div class="password-field">
+                <input type="password" id="password" autocomplete="current-password" required>
+                <button type="button" class="toggle-password" id="togglePassword" aria-label="Show password" aria-pressed="false" title="Show password">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="2" />
+                        <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2" />
+                        <path class="password-eye-slash" d="m4 4 16 16" fill="none" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                </button>
+            </div>
+            
+            <button type="submit">Login</button>
+        </form>
+
+        <p class="signup-link">
+            Don't have an account yet? 
+            <a href="signup.html">Signup</a>
+        </p>
+
+        <p id="message" style="color:red; margin-top:10px;"></p>
+    </div>
+
+
+    <script>
+        const form = document.getElementById("loginForm");
+        const msg = document.getElementById("message");
+        const passwordInput = document.getElementById("password");
+        const togglePassword = document.getElementById("togglePassword");
+
+        togglePassword.addEventListener("click", () => {
+            const showPassword = passwordInput.type === "password";
+            passwordInput.type = showPassword ? "text" : "password";
+            passwordInput.classList.toggle("password-input-visible", showPassword);
+            togglePassword.classList.toggle("is-visible", showPassword);
+            togglePassword.setAttribute("aria-pressed", String(showPassword));
+            togglePassword.setAttribute("aria-label", showPassword ? "Hide password" : "Show password");
+            togglePassword.title = showPassword ? "Hide password" : "Show password";
+            passwordInput.focus();
+        });
+    
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+    
+            const email = document.getElementById("email").value
+                .trim()
+                .toLowerCase();
+    
+            const password = passwordInput.value;
+    
+            msg.style.color = "#555";
+            msg.textContent = "Checking your account...";
+    
+            try {
+                const response = await fetch(
+                    "http://localhost:5001/api/auth/login",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            email,
+                            password
+                        })
+                    }
+                );
+    
+                const result = await response.json();
+    
+                if (!response.ok) {
+                    throw new Error(
+                        result.message || "Invalid email or password."
+                    );
+                }
+    
+                if (!result.user || !result.user.id || !result.user.role) {
+                    throw new Error("Invalid user information received.");
+                }
+    
+                // Save logged-in user details
+                localStorage.setItem(
+                    "loggedInUser",
+                    JSON.stringify(result.user)
+                );
+    
+                if (!["farmer", "customer"].includes(result.user.role)) {
+                    throw new Error("Unknown account role.");
+                }
+
+                msg.style.color = "green";
+                msg.textContent = "Login successful! Opening FarmHub...";
+                window.location.href = "index.html";
+    
+            } catch (error) {
+                console.error("Login error:", error);
+    
+                msg.style.color = "red";
+    
+                if (error instanceof TypeError) {
+                    msg.textContent =
+                        "Cannot connect to server. Please start the backend.";
+                } else {
+                    msg.textContent = error.message;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

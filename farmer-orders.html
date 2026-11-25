@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmHub | Farmer Orders</title>
+    <link rel="stylesheet" href="farmers.css">
+  <link rel="stylesheet" href="navbar.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f8f3;
+            color: #333;
+        }
+
+        header.site-header {
+            padding: 0;
+            text-align: left;
+        }
+
+        header h1 {
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 18px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        h2 {
+            color: #2c7a4b;
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+
+        .order-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .order-id {
+            color: #2c7a4b;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .order-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .status {
+            padding: 8px 15px;
+            border-radius: 20px;
+            background: #fff3cd;
+            color: #856404;
+            font-weight: bold;
+        }
+
+        .order-total {
+            margin-top: 15px;
+            color: #2c7a4b;
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .status-select {
+            padding: 11px;
+            margin-top: 18px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .update-btn {
+            padding: 12px 22px;
+            margin-left: 8px;
+            background: #2c7a4b;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .update-btn:hover {
+            background: #205d38;
+        }
+
+        .update-btn:disabled {
+            background: #999;
+            cursor: not-allowed;
+        }
+
+        .empty-message {
+            background: white;
+            padding: 40px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .empty-message h3 {
+            color: #2c7a4b;
+            margin-bottom: 12px;
+            font-size: 23px;
+        }
+
+        .empty-message p {
+            color: #666;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 13px 24px;
+            background: #2c7a4b;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+
+        .back-btn:hover {
+            background: #205d38;
+        }
+
+        #loading {
+            text-align: center;
+            padding: 25px;
+            font-size: 18px;
+            color: #555;
+        }
+
+        @media (max-width: 600px) {
+            .order-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .update-btn {
+                margin: 12px 0;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            header h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+    <nav class="navbar" aria-label="Main navigation">
+      <div class="logo"><a href="index.html">FarmHub 🌱</a></div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="farmer.html" class="active">Farmers</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <a href="cart.html" id="cart-btn" aria-label="Shopping cart">🛒 Cart (<span id="cart-count">0</span>)</a>
+      </div>
+    </nav>
+</header>
+
+    <main class="container">
+
+        <h2>Customer Orders</h2>
+
+        <!-- Loading message -->
+        <div id="loading">
+            <h3>Loading customer orders... 🌱</h3>
+        </div>
+
+        <!-- Orders will appear here through JavaScript -->
+        <div id="orders-container"></div>
+
+        <a href="far-dashboard.html" class="back-btn">
+            ← Back to Dashboard
+        </a>
+
+    </main>
+
+    <script src="./auth-navbar.js"></script>
+    <script src="./farmer-orders.js"></script>
+
+</body>
+</html>
