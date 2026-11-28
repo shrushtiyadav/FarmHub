@@ -8,6 +8,25 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
+    const initialUser = getLoggedInUser();
+    const sellerAccount = ["farmer", "seller"].includes(
+        String(initialUser?.role || "").trim().toLowerCase()
+    );
+
+    if (sellerAccount) {
+        document.body.classList.add("farmhub-seller-mode");
+        const sellerCartStyles = document.createElement("style");
+        sellerCartStyles.textContent = `
+            body.farmhub-seller-mode #cart-btn,
+            body.farmhub-seller-mode a[href="cart.html"],
+            body.farmhub-seller-mode .category-cart-controls,
+            body.farmhub-seller-mode .add-to-cart,
+            body.farmhub-seller-mode .add-category-product,
+            body.farmhub-seller-mode .add-farmer-product { display: none !important; }
+        `;
+        document.head.appendChild(sellerCartStyles);
+    }
+
     window.showFarmHubLoginDialog = function () {
         let dialog = document.getElementById("farmhub-login-required-dialog");
         if (!dialog) {
@@ -32,7 +51,16 @@ document.addEventListener("DOMContentLoaded", function () {
         const cartAction = event.target.closest(
             'a[href="cart.html"], #cart-btn, .add-to-cart, .add-category-product, .add-farmer-product'
         );
-        if (!cartAction || getLoggedInUser()?.id) return;
+        if (!cartAction) return;
+
+        const user = getLoggedInUser();
+        if (["farmer", "seller"].includes(String(user?.role || "").trim().toLowerCase())) {
+            event.preventDefault();
+            event.stopPropagation();
+            event.stopImmediatePropagation();
+            return;
+        }
+        if (user?.id) return;
 
         event.preventDefault();
         event.stopPropagation();

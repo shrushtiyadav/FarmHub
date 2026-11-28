@@ -90,6 +90,80 @@
             font-weight: 600;
         }
 
+        .category-cart-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: nowrap;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .category-cart-controls input {
+            box-sizing: border-box;
+            width: 82px;
+            padding: 10px;
+            border: 1px solid #cbd9cd;
+            border-radius: 9px;
+            font: inherit;
+        }
+
+        .add-farmer-product,
+        .remove-category-product {
+            border: 0;
+            border-radius: 24px;
+            padding: 8px 12px;
+            font: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .add-farmer-product { background: #2c7a4b; color: #fff; white-space: nowrap; }
+        .add-farmer-product:hover:not(:disabled) { background: #205e39; }
+        .add-farmer-product:disabled { opacity: .55; cursor: not-allowed; }
+
+        .remove-category-product {
+            min-width: 0;
+            border: 1px solid #f4c8c5;
+            background: #fff0ef;
+            color: #c83d38;
+        }
+
+        .category-quantity-stepper {
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            min-width: 94px;
+            padding: 4px;
+            border: 1px solid #d8e8dc;
+            border-radius: 999px;
+            background: #f8fbf8;
+        }
+
+        .category-quantity-stepper button {
+            display: grid;
+            width: 32px;
+            height: 32px;
+            place-items: center;
+            border: 0;
+            border-radius: 50%;
+            background: #267348;
+            color: #fff;
+            font: inherit;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .category-quantity-stepper button:disabled { opacity: .45; cursor: not-allowed; }
+        .category-quantity-stepper span { min-width: 16px; font-size: 14px; font-weight: 700; }
+
+        @media (max-width: 480px) {
+            .category-cart-controls { flex-wrap: wrap; }
+        }
+
         .empty-message {
             grid-column: 1 / -1;
             text-align: center;
@@ -141,8 +215,7 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="farmer.html" class="active">Farmers</a></li>
         <li><a href="categories.html">Categories</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li><a href="contact.html#about-contact">Contact Us</a></li>
       </ul>
       <div class="nav-right">
         <a href="cart.html" id="cart-btn" aria-label="Shopping cart">🛒 Cart (<span id="cart-count">0</span>)</a>
@@ -172,7 +245,7 @@
     </footer>
 
     <script src="./auth-navbar.js"></script>
-    <script src="./farmer-product.js?v=remaining-stock-1"></script>
+    <script src="./farmer-product.js?v=quantity-stepper-2"></script>
 
 </body>
 </html>

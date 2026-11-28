@@ -17,8 +17,7 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="farmer.html">Farmers</a></li>
         <li><a href="categories.html">Categories</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="contact.html" class="active">Contact</a></li>
+        <li><a href="contact.html#about-contact" class="active">Contact Us</a></li>
       </ul>
       <div class="nav-right">
         <a href="cart.html" id="cart-btn" aria-label="Shopping cart">🛒 Cart (<span id="cart-count">0</span>)</a>
@@ -26,46 +25,59 @@
     </nav>
   </header>
 
-  <!-- Contact Hero -->
-  <section class="contact-hero">
-    <!-- <span class="contact-eyebrow">FarmHub Support</span> -->
-    <h1>Let’s grow something good together.</h1>
-    <p>Questions, feedback, or partnership ideas? Send us a message and our team will get back to you.</p>
-  </section>
-
-  <!-- Contact Section -->
-  <section class="contact-container">
-    <!-- Contact Form -->
-    <div class="contact-form">
-      <h2>📩 Send Us a Message</h2>
-      <form id="contactForm" method="post">
-        <input type="text" id="contactName" name="name" placeholder="Your Name" aria-label="Your name" maxlength="100" autocomplete="name" required>
-        <input type="email" id="contactEmail" name="email" placeholder="Your Email" aria-label="Your email" maxlength="254" autocomplete="email" required>
-        <textarea id="contactText" name="message" placeholder="Your Message..." aria-label="Your message" rows="6" maxlength="5000" required></textarea>
-        <button type="submit" id="contactSubmit">Send Message</button>
-        <p id="contactMessage" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-
-    <!-- Contact Info -->
-    <div class="contact-info">
-      <h2>📍 Contact Information</h2>
-      <div class="contact-details">
-        <p><span class="contact-detail-icon" aria-hidden="true">📍</span><span><strong>Address</strong><br>Pune, India</span></p>
-        <p><span class="contact-detail-icon" aria-hidden="true">✉️</span><span><strong>Email</strong><br><a href="mailto:shrushtiy57@gmail.com">shrushtiy57@gmail.com</a></span></p>
-        <p><span class="contact-detail-icon" aria-hidden="true">☎️</span><span><strong>Phone</strong><br><a href="tel:+919921907067">+91 99219 07067</a></span></p>
+  <main>
+    <section id="about-contact" class="about-contact-section">
+      <div class="about-contact-heading">
+        <span class="about-contact-kicker">Grown with care. Shared with community.</span>
+        <h1>👩‍🌾 Get to know <span>FarmHub</span></h1>
+        <p>Fresh food brings people together. FarmHub connects local farmers and neighborhood stores with the people who value good, seasonal produce.</p>
       </div>
 
-      <div class="contact-social">
-        <h3>🌐 Follow Us</h3>
-        <div class="social-links">
-          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit LinkedIn">💼 LinkedIn</a>
-          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Instagram">📸 Instagram</a>
-          <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit GitHub">💻 GitHub</a>
-        </div>
+      <div class="about-contact-grid">
+        <article class="about-story-card" id="about">
+          <div class="about-story-icon" aria-hidden="true">🌱</div>
+          <h2>From local farms to your table</h2>
+          <p>We make it easier to discover fresh products from local growers, support rural communities, and shop from nearby sellers—all in one place.</p>
+          <div class="about-values">
+            <div><span aria-hidden="true">🚜</span><strong>Local growers</strong><small>Meet the farmers behind your food.</small></div>
+            <div><span aria-hidden="true">🥬</span><strong>Seasonal produce</strong><small>Find fresh picks for your basket.</small></div>
+            <div><span aria-hidden="true">🤝</span><strong>Stronger community</strong><small>Keep local connections growing.</small></div>
+          </div>
+          <a class="about-shop-link" href="categories.html">Explore the marketplace <span aria-hidden="true">→</span></a>
+        </article>
+
+        <section class="about-contact-card" id="contact" aria-labelledby="contact-title">
+          <div class="contact-card-heading">
+            <span class="contact-card-icon" aria-hidden="true">💬</span>
+            <div><h2 id="contact-title">Let’s talk</h2><p>Questions, feedback, or a partnership idea? Send us a message.</p></div>
+          </div>
+          <form id="contactForm" class="home-contact-form" method="post">
+            <label for="contactName">Your name</label>
+            <input type="text" id="contactName" name="name" placeholder="Your name" aria-label="Your name" maxlength="100" autocomplete="name" required>
+            <label for="contactEmail">Email address</label>
+            <input type="email" id="contactEmail" name="email" placeholder="you@example.com" aria-label="Your email" maxlength="254" autocomplete="email" required>
+            <label for="contactText">Message</label>
+            <textarea id="contactText" name="message" placeholder="How can we help?" aria-label="Your message" rows="3" maxlength="5000" required></textarea>
+            <button type="submit" id="contactSubmit">Send us a message <span aria-hidden="true">→</span></button>
+            <p id="contactMessage" class="home-contact-status" role="status" aria-live="polite"></p>
+          </form>
+          <div class="contact-card-details">
+            <a href="mailto:shrushtiy57@gmail.com">✉️ shrushtiy57@gmail.com</a>
+            <a href="tel:+919921907067">☎️ +91 99219 07067</a>
+            <span>📍 Pune, India</span>
+          </div>
+          <div class="contact-social">
+            <h3>🌐 Follow Us</h3>
+            <div class="social-links">
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit LinkedIn">💼 LinkedIn</a>
+              <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Instagram">📸 Instagram</a>
+              <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit GitHub">💻 GitHub</a>
+            </div>
+          </div>
+        </section>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <!-- Footer -->
   <footer>

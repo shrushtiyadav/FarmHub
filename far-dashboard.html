@@ -114,8 +114,7 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="farmer.html" class="active">Farmers</a></li>
         <li><a href="categories.html">Categories</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li><a href="contact.html#about-contact">Contact Us</a></li>
       </ul>
       <div class="nav-right">
         <a href="cart.html" id="cart-btn" aria-label="Shopping cart">🛒 Cart (<span id="cart-count">0</span>)</a>
@@ -164,7 +163,7 @@
             </div>
 
             <div class="form-group">
-                <label for="price">Price (₹ per kg)</label>
+                <label for="price">Price (₹ per unit)</label>
                 <input
                     type="number"
                     id="price"
@@ -192,6 +191,7 @@
                 <select id="unit" required>
                     <option value="">Select unit</option>
                     <option value="kg">Kilograms (kg)</option>
+                    <option value="g">Grams (g)</option>
                     <option value="dozen">Dozen</option>
                     <option value="litre">Litres</option>
                     <option value="piece">quintal</option>

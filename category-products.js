@@ -9,6 +9,27 @@ document.addEventListener("DOMContentLoaded", function () {
     const grid = document.getElementById("category-products");
     const cartCount = document.getElementById("cart-count");
     const productCards = new Map();
+    let sellerAccount = false;
+    try {
+        const currentUser = JSON.parse(localStorage.getItem("loggedInUser") || "null");
+        sellerAccount = ["farmer", "seller"].includes(
+            String(currentUser?.role || "").trim().toLowerCase()
+        );
+    } catch (error) {
+        sellerAccount = false;
+    }
+
+    function showProductCount(count) {
+        message.textContent = count === 1 ? "1 product found" : `${count} products found`;
+        if (sellerAccount) {
+            message.append(" · Seller account? ");
+            const manageLink = document.createElement("a");
+            manageLink.href = "farmer-products.html";
+            manageLink.textContent = "Manage your products";
+            message.appendChild(manageLink);
+        }
+        message.style.color = "#555";
+    }
 
     function normalize(value) {
         return String(value || "").trim().toLowerCase().replace(/\s+/g, " ");
@@ -45,15 +66,119 @@ document.addEventListener("DOMContentLoaded", function () {
         );
     }
 
+    function saveCart(cart) {
+        localStorage.setItem("cart", JSON.stringify(cart));
+        updateCartCount();
+        window.dispatchEvent(new Event("farmhub:cart-updated"));
+        productCards.forEach(renderCardControls);
+    }
+
+    function renderCardControls(entry) {
+        const { product, farmer, controls } = entry;
+        const productId = String(product._id || product.id);
+        const cart = getCart();
+        const cartItem = cart.find(item => String(item.productId || item._id || item.id) === productId);
+        controls.replaceChildren();
+
+        if (cartItem) {
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "remove-category-product";
+            remove.textContent = "Remove";
+            remove.setAttribute("aria-label", `Remove ${product.name} from cart`);
+            remove.addEventListener("click", () => {
+                saveCart(getCart().filter(item => String(item.productId || item._id || item.id) !== productId));
+            });
+
+            const stepper = document.createElement("div");
+            stepper.className = "category-quantity-stepper";
+            stepper.setAttribute("aria-label", `Cart quantity for ${product.name}`);
+            const currentQuantity = Number(cartItem.quantity) || 0;
+            const step = Number.isInteger(currentQuantity) ? 1 : 0.1;
+
+            const decrease = document.createElement("button");
+            decrease.type = "button";
+            decrease.textContent = "−";
+            decrease.setAttribute("aria-label", `Decrease ${product.name} quantity`);
+            decrease.disabled = currentQuantity <= step;
+            decrease.addEventListener("click", () => changeCartQuantity(productId, -step));
+
+            const value = document.createElement("span");
+            value.textContent = String(currentQuantity);
+            value.setAttribute("aria-live", "polite");
+
+            const increase = document.createElement("button");
+            increase.type = "button";
+            increase.textContent = "+";
+            increase.setAttribute("aria-label", `Increase ${product.name} quantity`);
+            const available = Number(product.quantity);
+            increase.disabled = Number.isFinite(available) && currentQuantity + step > available;
+            increase.addEventListener("click", () => changeCartQuantity(productId, step));
+
+            stepper.append(decrease, value, increase);
+            controls.append(remove, stepper);
+            return;
+        }
+
+        const available = Number(product.quantity);
+        entry.selectedQuantity = Number(entry.selectedQuantity) || 1;
+
+        const stepper = document.createElement("div");
+        stepper.className = "category-quantity-stepper";
+        stepper.setAttribute("aria-label", `Select quantity for ${product.name}`);
+        const decrease = document.createElement("button");
+        decrease.type = "button";
+        decrease.textContent = "−";
+        decrease.setAttribute("aria-label", `Decrease ${product.name} quantity`);
+        decrease.disabled = entry.selectedQuantity <= 1;
+        decrease.addEventListener("click", () => {
+            entry.selectedQuantity = Math.max(1, entry.selectedQuantity - 1);
+            renderCardControls(entry);
+        });
+        const value = document.createElement("span");
+        value.textContent = String(entry.selectedQuantity);
+        value.setAttribute("aria-live", "polite");
+        const increase = document.createElement("button");
+        increase.type = "button";
+        increase.textContent = "+";
+        increase.setAttribute("aria-label", `Increase ${product.name} quantity`);
+        increase.disabled = Number.isFinite(available) && entry.selectedQuantity + 1 > available;
+        increase.addEventListener("click", () => {
+            entry.selectedQuantity += 1;
+            renderCardControls(entry);
+        });
+        stepper.append(decrease, value, increase);
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "add-category-product";
+        button.textContent = "Add to Cart";
+        button.disabled = Number.isFinite(available) && available <= 0;
+        button.addEventListener("click", () => addToCart(product, entry.selectedQuantity, farmer));
+        controls.append(stepper, button);
+    }
+
+    function changeCartQuantity(productId, change) {
+        const cart = getCart();
+        const item = cart.find(entry => String(entry.productId || entry._id || entry.id) === productId);
+        if (!item) return;
+        const nextQuantity = Math.round((Number(item.quantity) + change) * 1000) / 1000;
+        if (nextQuantity <= 0) return;
+        const available = Number(item.availableQuantity ?? productCards.get(productId)?.product.quantity);
+        if (Number.isFinite(available) && nextQuantity > available) return;
+        item.quantity = nextQuantity;
+        saveCart(cart);
+    }
+
     function categoryMatches(productCategory) {
         if (categoryName === "All Products") return true;
         const selected = normalize(requestedCategory);
         return (aliases[selected] || [selected]).includes(normalize(productCategory));
     }
 
-    function addToCart(product, quantityInput, farmer) {
+    function addToCart(product, selectedQuantity, farmer) {
         const available = Number(product.quantity);
-        const quantity = Number(quantityInput.value);
+        const quantity = Number(selectedQuantity);
         if (!Number.isFinite(quantity) || quantity <= 0 || (Number.isFinite(available) && quantity > available)) {
             message.textContent = "Enter a quantity within the available stock.";
             message.style.color = "#b42318";
@@ -73,6 +198,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const farmerName = farmer.name || farmer.username || "FarmHub Farmer";
         if (existing) {
             existing.quantity = previousQuantity + quantity;
+            existing.availableQuantity = Number.isFinite(available) ? available : existing.availableQuantity;
         } else {
             cart.push({
                 productId,
@@ -87,18 +213,14 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         }
 
-        localStorage.setItem("cart", JSON.stringify(cart));
-        updateCartCount();
+        saveCart(cart);
         message.textContent = `${product.name} added to your cart.`;
         message.style.color = "#267348";
     }
 
     function render(products) {
         const filtered = products.filter(product => categoryMatches(product.category));
-        message.textContent = filtered.length === 1
-            ? "1 product found"
-            : `${filtered.length} products found`;
-        message.style.color = "#555";
+        showProductCount(filtered.length);
         grid.replaceChildren();
         productCards.clear();
 
@@ -150,25 +272,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const controls = document.createElement("div");
             controls.className = "category-cart-controls";
-            const input = document.createElement("input");
-            input.type = "number";
-            input.min = "0.1";
-            input.step = "any";
-            input.value = "1";
-            input.setAttribute("aria-label", `Quantity of ${product.name || "product"}`);
-            if (Number.isFinite(available) && available > 0) input.max = String(available);
-
-            const button = document.createElement("button");
-            button.type = "button";
-            button.className = "add-category-product";
-            button.textContent = "Add to Cart";
-            button.disabled = Number.isFinite(available) && available <= 0;
-            button.addEventListener("click", () => addToCart(product, input, farmer));
-
-            controls.append(input, button);
             card.append(photo, name, category, price, quantity, seller, controls);
             grid.appendChild(card);
-            productCards.set(String(product._id || product.id), { product, quantity, input, button });
+            const entry = { product, quantity, controls, farmer, selectedQuantity: 1 };
+            productCards.set(String(product._id || product.id), entry);
+            renderCardControls(entry);
         });
     }
 
@@ -187,9 +295,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 card.quantity.textContent = available > 0
                     ? `Remaining: ${available} ${latest.unit || ""}`.trim()
                     : "Out of stock";
-                card.input.max = String(available);
-                card.input.disabled = available <= 0;
-                card.button.disabled = available <= 0;
+                renderCardControls(card);
             });
         } catch (error) {
             console.error("Unable to refresh product stock:", error);
@@ -197,7 +303,14 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     updateCartCount();
-    window.addEventListener("storage", updateCartCount);
+    window.addEventListener("storage", () => {
+        updateCartCount();
+        productCards.forEach(renderCardControls);
+    });
+    window.addEventListener("farmhub:cart-updated", () => {
+        updateCartCount();
+        productCards.forEach(renderCardControls);
+    });
     fetch(CATEGORY_PRODUCTS_API, { cache: "no-store" })
         .then(async response => {
             const products = await response.json();
