@@ -1,4 +1,4 @@
-const TESTIMONIALS_API = "http://localhost:5001/api/testimonials";
+const TESTIMONIALS_API = "https://farmhub-backend-vui3.onrender.com/api/testimonials";
 
 document.addEventListener("DOMContentLoaded", () => {
     loadCustomerTestimonials();

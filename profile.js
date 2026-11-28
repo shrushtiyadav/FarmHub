@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", function () {
 
-    const API_URL = "http://localhost:5001/api/profile";
-    const SERVER_URL = "http://localhost:5001";
+    const API_URL = "https://farmhub-backend-vui3.onrender.com/api/profile";
+    const SERVER_URL = "https://farmhub-backend-vui3.onrender.com";
 
     // Get logged-in user
     let loggedInUser = null;

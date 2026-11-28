@@ -27,7 +27,7 @@ async function loadFarmerOrders() {
         loading.textContent = "Loading customer orders...";
 
         const response = await fetch(
-            `http://localhost:5001/api/farmer-orders/${encodeURIComponent(loggedInUser.id)}`
+            `https://farmhub-backend-vui3.onrender.com/api/farmer-orders/${encodeURIComponent(loggedInUser.id)}`
         );
 
         const orders = await response.json();
@@ -137,7 +137,7 @@ async function loadFarmerOrders() {
                     button.textContent = "Updating...";
 
                     const updateResponse = await fetch(
-                        `http://localhost:5001/api/farmer-orders/${encodeURIComponent(order._id)}/status`,
+                        `https://farmhub-backend-vui3.onrender.com/api/farmer-orders/${encodeURIComponent(order._id)}/status`,
                         {
                             method: "PATCH",
                             headers: {

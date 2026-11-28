@@ -1,7 +1,7 @@
 const productsGrid = document.getElementById("productsGrid");
 const farmerName = document.getElementById("farmerName");
 const farmerDetails = document.getElementById("farmerDetails");
-const PRODUCT_IMAGE_BASE_URL = "http://localhost:5001";
+const PRODUCT_IMAGE_BASE_URL = "https://farmhub-backend-vui3.onrender.com";
 const visibleFarmerProductCards = new Map();
 let visibleFarmerId = null;
 let currentUser = null;
@@ -174,7 +174,7 @@ async function loadFarmerProducts() {
 
     try {
         const response = await fetch(
-            `http://localhost:5001/api/farmers/${encodeURIComponent(farmerId)}/products`,
+            `https://farmhub-backend-vui3.onrender.com/api/farmers/${encodeURIComponent(farmerId)}/products`,
             { cache: "no-store" }
         );
 
@@ -277,7 +277,7 @@ async function refreshFarmerProductStock() {
     if (!visibleFarmerId || document.visibilityState !== "visible" || visibleFarmerProductCards.size === 0) return;
     try {
         const response = await fetch(
-            `http://localhost:5001/api/farmers/${encodeURIComponent(visibleFarmerId)}/products`,
+            `https://farmhub-backend-vui3.onrender.com/api/farmers/${encodeURIComponent(visibleFarmerId)}/products`,
             { cache: "no-store" }
         );
         const result = await response.json();

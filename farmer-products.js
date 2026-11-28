@@ -1,4 +1,4 @@
-const FARMER_PRODUCTS_API_BASE_URL = "http://localhost:5001";
+const FARMER_PRODUCTS_API_BASE_URL = "https://farmhub-backend-vui3.onrender.com";
 
 document.addEventListener("DOMContentLoaded", loadMyProducts);
 let signedInFarmer = null;

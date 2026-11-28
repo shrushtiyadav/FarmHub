@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
 
-    const API_URL = "http://localhost:5001";
+    const API_URL = "https://farmhub-backend-vui3.onrender.com";
     
     const user = JSON.parse(
         localStorage.getItem("loggedInUser")

@@ -1,5 +1,5 @@
-const CATEGORY_PRODUCTS_API = "http://localhost:5001/api/products";
-const CATEGORY_PRODUCT_IMAGE_BASE_URL = "http://localhost:5001";
+const CATEGORY_PRODUCTS_API = "https://farmhub-backend-vui3.onrender.com/api/products";
+const CATEGORY_PRODUCT_IMAGE_BASE_URL = "https://farmhub-backend-vui3.onrender.com";
 
 document.addEventListener("DOMContentLoaded", function () {
     const params = new URLSearchParams(window.location.search);

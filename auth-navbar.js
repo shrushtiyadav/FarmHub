@@ -157,7 +157,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const image = document.createElement("img");
 
             image.src =
-                "http://localhost:5001" +
+                "https://farmhub-backend-vui3.onrender.com" +
                 user.profileImage +
                 "?t=" + Date.now();
 

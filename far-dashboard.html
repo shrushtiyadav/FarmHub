@@ -294,7 +294,7 @@
             Object.entries(product).forEach(([key, value]) => formData.append(key, value));
             formData.append("productImage", productImage);
 
-            const response = await fetch("http://localhost:5001/api/products", {
+            const response = await fetch("https://farmhub-backend-vui3.onrender.com/api/products", {
                 method: "POST",
                 body: formData
             });

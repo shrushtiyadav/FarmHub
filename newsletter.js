@@ -58,7 +58,7 @@ document.addEventListener("DOMContentLoaded", function () {
         message.style.color = "#555";
 
         try {
-            const response = await fetch("http://localhost:5001/api/newsletter/subscribe", {
+            const response = await fetch("https://farmhub-backend-vui3.onrender.com/api/newsletter/subscribe", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ email, userId: user.id })

@@ -1,4 +1,4 @@
-const FARMERS_API = "http://localhost:5001/api/farmers";
+const FARMERS_API = "https://farmhub-backend-vui3.onrender.com/api/farmers";
 
 async function loadFarmers() {
     const farmersList = document.getElementById("farmers-list");
@@ -40,7 +40,7 @@ async function loadFarmers() {
                 const image = document.createElement("img");
                 image.src = farmer.profileImage.startsWith("http")
                     ? farmer.profileImage
-                    : `http://localhost:5001${farmer.profileImage}`;
+                    : `https://farmhub-backend-vui3.onrender.com${farmer.profileImage}`;
                 image.alt = `${farmer.name || farmer.username || "Farmer"} profile`;
                 image.onerror = () => { avatar.textContent = "👩‍🌾"; };
                 avatar.append(image);

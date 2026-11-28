@@ -54,7 +54,7 @@ form.addEventListener("submit", async (event) => {
     signupButton.textContent = "Creating account...";
 
     try {
-        const response = await fetch("http://localhost:5001/api/auth/register", {
+        const response = await fetch("https://farmhub-backend-vui3.onrender.com/api/auth/register", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"

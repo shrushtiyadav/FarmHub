@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setInterval(loadMyOrders, 15000);
 });
 
-const ORDER_IMAGE_BASE_URL = "http://localhost:5001";
+const ORDER_IMAGE_BASE_URL = "https://farmhub-backend-vui3.onrender.com";
 
 async function loadMyOrders() {
 
@@ -34,7 +34,7 @@ async function loadMyOrders() {
     try {
 
         const response = await fetch(
-            `http://localhost:5001/api/orders/${encodeURIComponent(loggedInUser.id)}`
+            `https://farmhub-backend-vui3.onrender.com/api/orders/${encodeURIComponent(loggedInUser.id)}`
         );
 
         const orders = await response.json();
@@ -141,7 +141,7 @@ async function loadMyOrders() {
                     cancelButton.textContent = "Cancelling…";
                     try {
                         const cancelResponse = await fetch(
-                            `http://localhost:5001/api/orders/${encodeURIComponent(order._id)}/cancel`,
+                            `https://farmhub-backend-vui3.onrender.com/api/orders/${encodeURIComponent(order._id)}/cancel`,
                             {
                                 method: "PATCH",
                                 headers: { "Content-Type": "application/json" },

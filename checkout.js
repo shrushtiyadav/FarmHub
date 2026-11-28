@@ -118,7 +118,7 @@ checkoutForm.addEventListener("submit", async (event) => {
         message.textContent = "";
 
         const response = await fetch(
-            "http://localhost:5001/api/orders",
+            "https://farmhub-backend-vui3.onrender.com/api/orders",
             {
                 method: "POST",
 
