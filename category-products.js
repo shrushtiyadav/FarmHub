@@ -1,6 +1,13 @@
 const CATEGORY_PRODUCTS_API = "https://farmhub-backend-vui3.onrender.com/api/products";
 const CATEGORY_PRODUCT_IMAGE_BASE_URL = "https://farmhub-backend-vui3.onrender.com";
 
+function categoryProductImageUrl(imagePath) {
+    if (!imagePath) return "";
+    return /^https?:\/\//i.test(imagePath)
+        ? imagePath
+        : `${CATEGORY_PRODUCT_IMAGE_BASE_URL}${imagePath.startsWith("/") ? "" : "/"}${imagePath}`;
+}
+
 document.addEventListener("DOMContentLoaded", function () {
     const params = new URLSearchParams(window.location.search);
     const requestedCategory = params.get("category") || "All";
@@ -240,7 +247,7 @@ document.addEventListener("DOMContentLoaded", function () {
             photo.className = "category-product-photo";
             photo.alt = `${product.name || "Product"} photo`;
             photo.src = product.image
-                ? `${CATEGORY_PRODUCT_IMAGE_BASE_URL}${product.image}`
+                ? categoryProductImageUrl(product.image)
                 : "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 400'%3E%3Crect width='640' height='400' fill='%23edf7ef'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-size='100'%3E%F0%9F%8C%BF%3C/text%3E%3C/svg%3E";
             photo.onerror = () => { photo.style.display = "none"; };
 

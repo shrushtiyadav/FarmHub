@@ -16,6 +16,8 @@ require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const mongoose = require("mongoose");
+const cloudinary = require("cloudinary").v2;
+const { Readable } = require("stream");
 
 const app = express();
 const PORT = process.env.PORT || 5001;
@@ -26,6 +28,12 @@ const PORT = process.env.PORT || 5001;
 
 app.use(cors());
 app.use(express.json());
+
+cloudinary.config({
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+    api_key: process.env.CLOUDINARY_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET
+});
 
 // =========================================
 // CUSTOMER TESTIMONIALS
@@ -119,27 +127,8 @@ if (!fs.existsSync(uploadDirectory)) {
 // Make uploaded images publicly accessible
 app.use("/uploads", express.static(uploadDirectory));
 
-const storage = multer.diskStorage({
-
-    destination: function (req, file, cb) {
-        cb(null, uploadDirectory);
-    },
-
-    filename: function (req, file, cb) {
-
-        const extension = path.extname(file.originalname).toLowerCase();
-
-        cb(
-            null,
-            "profile-" + req.params.userId + "-" + Date.now() + extension
-        );
-    }
-
-});
-
 const upload = multer({
-
-    storage: storage,
+    storage: multer.memoryStorage(),
 
     limits: {
         fileSize: 2 * 1024 * 1024
@@ -163,18 +152,8 @@ const upload = multer({
 
 });
 
-const productImageStorage = multer.diskStorage({
-    destination: function (req, file, cb) {
-        cb(null, uploadDirectory);
-    },
-    filename: function (req, file, cb) {
-        const extension = path.extname(file.originalname).toLowerCase();
-        cb(null, `product-${Date.now()}-${Math.round(Math.random() * 1e9)}${extension}`);
-    }
-});
-
 const productImageUpload = multer({
-    storage: productImageStorage,
+    storage: multer.memoryStorage(),
     limits: { fileSize: 5 * 1024 * 1024 },
     fileFilter: function (req, file, cb) {
         if (["image/jpeg", "image/png", "image/webp"].includes(file.mimetype)) {
@@ -184,6 +163,48 @@ const productImageUpload = multer({
         }
     }
 });
+
+function uploadImageToCloudinary(file, folder) {
+    if (!file?.buffer) {
+        return Promise.reject(new Error("Please select an image to upload."));
+    }
+
+    if (!process.env.CLOUDINARY_CLOUD_NAME || !process.env.CLOUDINARY_API_KEY || !process.env.CLOUDINARY_API_SECRET) {
+        return Promise.reject(new Error("Cloudinary is not configured. Add its credentials to the backend environment variables."));
+    }
+
+    return new Promise((resolve, reject) => {
+        const uploadStream = cloudinary.uploader.upload_stream(
+            { folder, resource_type: "image" },
+            (error, result) => {
+                if (error) return reject(error);
+                resolve(result);
+            }
+        );
+
+        Readable.from([file.buffer]).pipe(uploadStream);
+    });
+}
+
+async function deleteCloudinaryImage(publicId) {
+    if (!publicId || !process.env.CLOUDINARY_CLOUD_NAME || !process.env.CLOUDINARY_API_KEY || !process.env.CLOUDINARY_API_SECRET) return;
+    try {
+        await cloudinary.uploader.destroy(publicId, { resource_type: "image" });
+    } catch (error) {
+        console.error("Cloudinary image cleanup error:", error.message);
+    }
+}
+
+async function deleteLegacyUpload(imagePath) {
+    if (!imagePath || /^https?:\/\//i.test(imagePath)) return;
+    const filename = path.basename(imagePath);
+    if (!filename) return;
+    try {
+        await fs.promises.unlink(path.join(uploadDirectory, filename));
+    } catch (error) {
+        if (error.code !== "ENOENT") console.error("Legacy image cleanup error:", error.message);
+    }
+}
 
 
 // =========================================
@@ -600,7 +621,8 @@ app.put(
 
     async (req, res) => {
 
-        let newImageSaved = false;
+        let uploadedImage = null;
+        let profileSaved = false;
 
         try {
 
@@ -633,37 +655,18 @@ app.put(
             }
 
             const oldImage = user.profileImage;
+            const oldImagePublicId = user.profileImagePublicId;
+            uploadedImage = await uploadImageToCloudinary(req.file, "farmhub/profiles");
 
-            // Save new image path in MongoDB
-            user.profileImage = "/uploads/" + req.file.filename;
+            user.profileImage = uploadedImage.secure_url;
+            user.profileImagePublicId = uploadedImage.public_id;
 
             await user.save();
-
-            newImageSaved = true;
-
-            // Delete previous image after successful save
-            if (oldImage) {
-
-                const oldImagePath = path.join(
-                    uploadDirectory,
-                    path.basename(oldImage)
-                );
-
-                if (
-                    fs.existsSync(oldImagePath) &&
-                    path.resolve(oldImagePath) !== path.resolve(req.file.path)
-                ) {
-
-                    fs.unlink(oldImagePath, (error) => {
-
-                        if (error) {
-                            console.error("Old image deletion error:", error);
-                        }
-
-                    });
-
-                }
-
+            profileSaved = true;
+            if (oldImagePublicId && oldImagePublicId !== uploadedImage.public_id) {
+                await deleteCloudinaryImage(oldImagePublicId);
+            } else if (oldImage && !/^https?:\/\//i.test(oldImage)) {
+                await deleteLegacyUpload(oldImage);
             }
 
             res.json({
@@ -684,23 +687,13 @@ app.put(
         } catch (error) {
 
             console.error("Profile image upload error:", error);
+            if (uploadedImage && !profileSaved) await deleteCloudinaryImage(uploadedImage.public_id);
 
-            // Remove newly uploaded image if database save failed
-            if (req.file && !newImageSaved) {
+            const status = error.message?.includes("Cloudinary is not configured") ? 503 : 500;
 
-                fs.unlink(req.file.path, (unlinkError) => {
+            res.status(status).json({
 
-                    if (unlinkError) {
-                        console.error("Image cleanup error:", unlinkError);
-                    }
-
-                });
-
-            }
-
-            res.status(500).json({
-
-                message: "Unable to upload profile photo."
+                message: status === 503 ? error.message : "Unable to upload profile photo. Please try again."
 
             });
 
@@ -766,6 +759,8 @@ app.get("/api/farmers/:farmerId/products", async (req, res) => {
 
 // Update a product only when it belongs to the requesting farmer account.
 app.patch("/api/farmer/products/:productId", productImageUpload.single("productImage"), async (req, res) => {
+    let uploadedImage = null;
+    let productSaved = false;
     try {
         const { farmerId, name, price, category, unit, quantity } = req.body;
         const { productId } = req.params;
@@ -786,18 +781,33 @@ app.patch("/api/farmer/products/:productId", productImageUpload.single("productI
             return res.status(400).json({ message: "Enter a name, category, unit, price above zero, and quantity of zero or more." });
         }
 
+        const oldImage = product.image;
+        const oldImagePublicId = product.imagePublicId;
+        if (req.file) uploadedImage = await uploadImageToCloudinary(req.file, "farmhub/products");
+
         product.name = name.trim();
         product.category = category.trim();
         product.unit = unit.trim();
         product.price = parsedPrice;
         product.quantity = parsedQuantity;
-        if (req.file) product.image = `/uploads/${req.file.filename}`;
+        if (uploadedImage) {
+            product.image = uploadedImage.secure_url;
+            product.imagePublicId = uploadedImage.public_id;
+        }
         await product.save();
+        productSaved = true;
+        if (uploadedImage && oldImagePublicId && oldImagePublicId !== uploadedImage.public_id) {
+            await deleteCloudinaryImage(oldImagePublicId);
+        } else if (uploadedImage && oldImage && !/^https?:\/\//i.test(oldImage)) {
+            await deleteLegacyUpload(oldImage);
+        }
 
         res.json({ message: "Product updated successfully.", product });
     } catch (error) {
         console.error("Error updating farmer product:", error);
-        res.status(500).json({ message: "Failed to update product. Please try again." });
+        if (uploadedImage && !productSaved) await deleteCloudinaryImage(uploadedImage.public_id);
+        const status = error.message?.includes("Cloudinary is not configured") ? 503 : 500;
+        res.status(status).json({ message: status === 503 ? error.message : "Failed to update product. Please try again." });
     }
 });
 
@@ -807,7 +817,8 @@ app.patch("/api/farmer/products/:productId", productImageUpload.single("productI
 // =========================================
 
 app.post("/api/products", productImageUpload.single("productImage"), async (req, res) => {
-
+    let uploadedImage = null;
+    let productSaved = false;
     try {
 
         const {
@@ -881,18 +892,22 @@ app.post("/api/products", productImageUpload.single("productImage"), async (req,
 
         const nextId = lastProduct ? lastProduct.id + 1 : 1;
 
+        uploadedImage = await uploadImageToCloudinary(req.file, "farmhub/products");
+
         const newProduct = await Product.create({
 
             id: nextId,
             farmer: farmer._id,
             name: name.trim(),
-            image: `/uploads/${req.file.filename}`,
+            image: uploadedImage.secure_url,
+            imagePublicId: uploadedImage.public_id,
             price: parsedPrice,
             category,
             unit,
             quantity: parsedQuantity
 
         });
+        productSaved = true;
 
         res.status(201).json({
 
@@ -904,6 +919,7 @@ app.post("/api/products", productImageUpload.single("productImage"), async (req,
     } catch (error) {
 
         console.error("Error adding product:", error);
+        if (uploadedImage && !productSaved) await deleteCloudinaryImage(uploadedImage.public_id);
 
         let message = error.message || "Failed to add product.";
         if (error.code === 11000) {
@@ -912,7 +928,8 @@ app.post("/api/products", productImageUpload.single("productImage"), async (req,
             message = "The database is unavailable. Check the backend's MongoDB connection and try again.";
         }
 
-        res.status(500).json({
+        const status = message.includes("Cloudinary is not configured") ? 503 : 500;
+        res.status(status).json({
             message
         });
 
@@ -1695,19 +1712,12 @@ app.delete("/api/profile/:userId/photo", async (req, res) => {
         }
 
         const oldImage = user.profileImage;
+        const oldImagePublicId = user.profileImagePublicId;
         user.profileImage = "";
+        user.profileImagePublicId = "";
         await user.save();
-
-        if (oldImage) {
-            const oldImagePath = path.join(uploadDirectory, path.basename(oldImage));
-            try {
-                await fs.promises.unlink(oldImagePath);
-            } catch (error) {
-                if (error.code !== "ENOENT") {
-                    console.error("Profile photo cleanup error:", error);
-                }
-            }
-        }
+        if (oldImagePublicId) await deleteCloudinaryImage(oldImagePublicId);
+        else await deleteLegacyUpload(oldImage);
 
         return res.json({
             message: "Profile photo removed successfully.",

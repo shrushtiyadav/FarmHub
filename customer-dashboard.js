@@ -28,7 +28,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const image = document.createElement("img");
 
-        image.src = API_URL + user.profileImage;
+        image.src = /^https?:\/\//i.test(user.profileImage)
+            ? user.profileImage
+            : `${API_URL}${user.profileImage.startsWith("/") ? "" : "/"}${user.profileImage}`;
         image.alt = "Customer Profile";
 
         image.onerror = function () {

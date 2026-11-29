@@ -156,10 +156,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const image = document.createElement("img");
 
-            image.src =
-                "https://farmhub-backend-vui3.onrender.com" +
-                user.profileImage +
-                "?t=" + Date.now();
+            const profileImageUrl = /^https?:\/\//i.test(user.profileImage)
+                ? user.profileImage
+                : `https://farmhub-backend-vui3.onrender.com${user.profileImage.startsWith("/") ? "" : "/"}${user.profileImage}`;
+            image.src = `${profileImageUrl}${profileImageUrl.includes("?") ? "&" : "?"}t=${Date.now()}`;
 
             image.alt = "Profile Photo";
 

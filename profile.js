@@ -52,7 +52,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const image = document.createElement("img");
 
-            image.src = SERVER_URL + photoPath;
+            image.src = /^https?:\/\//i.test(photoPath)
+                 ? photoPath
+                 : `${SERVER_URL}${photoPath.startsWith("/") ? "" : "/"}${photoPath}`;
             image.alt = "Profile Photo";
 
             image.style.width = "100%";

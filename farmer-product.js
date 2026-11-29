@@ -2,6 +2,13 @@ const productsGrid = document.getElementById("productsGrid");
 const farmerName = document.getElementById("farmerName");
 const farmerDetails = document.getElementById("farmerDetails");
 const PRODUCT_IMAGE_BASE_URL = "https://farmhub-backend-vui3.onrender.com";
+
+function farmerProductImageUrl(imagePath) {
+    if (!imagePath) return "";
+    return /^https?:\/\//i.test(imagePath)
+        ? imagePath
+        : `${PRODUCT_IMAGE_BASE_URL}${imagePath.startsWith("/") ? "" : "/"}${imagePath}`;
+}
 const visibleFarmerProductCards = new Map();
 let visibleFarmerId = null;
 let currentUser = null;
@@ -207,7 +214,7 @@ async function loadFarmerProducts() {
             photo.className = "product-photo";
             photo.alt = `${product.name} product photo`;
             if (product.image) {
-                photo.src = `${PRODUCT_IMAGE_BASE_URL}${product.image}`;
+                photo.src = farmerProductImageUrl(product.image);
             } else {
                 photo.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 400'%3E%3Crect width='640' height='400' fill='%23edf7ef'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-size='100'%3E%F0%9F%8C%BF%3C/text%3E%3C/svg%3E";
                 photo.alt = "Farm fresh product placeholder";

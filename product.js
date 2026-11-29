@@ -1,6 +1,13 @@
 const API_URL = "https://farmhub-backend-vui3.onrender.com/api/products";
 const PRODUCT_IMAGE_BASE_URL = "https://farmhub-backend-vui3.onrender.com";
 
+function productImageUrl(imagePath) {
+    if (!imagePath) return "";
+    return /^https?:\/\//i.test(imagePath)
+        ? imagePath
+        : `${PRODUCT_IMAGE_BASE_URL}${imagePath.startsWith("/") ? "" : "/"}${imagePath}`;
+}
+
 async function loadProducts() {
     const productGrid = document.getElementById("product-grid");
 
@@ -23,7 +30,7 @@ async function loadProducts() {
 
             if (product.image) {
                 const photo = document.createElement("img");
-                photo.src = `${PRODUCT_IMAGE_BASE_URL}${product.image}`;
+                photo.src = productImageUrl(product.image);
                 photo.alt = `${product.name || "Product"} photo`;
                 photo.onerror = () => { photo.style.display = "none"; };
                 card.appendChild(photo);
