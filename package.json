@@ -1,9 +1,9 @@
 {
   "name": "market",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "FarmHub marketplace frontend and backend",
   "scripts": {
+    "start": "npm --prefix backend start",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
