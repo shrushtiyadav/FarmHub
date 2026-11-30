@@ -235,3 +235,35 @@
     margin-top: 40px;
     border-radius: 12px 12px 0 0;
   }
+
+  @media (max-width: 600px) {
+    .about-hero {
+      width: calc(100% - 28px);
+      margin: 18px auto;
+      padding: 38px 20px;
+      border-radius: 18px;
+      background-position: center;
+    }
+
+    .about-hero h1 { font-size: clamp(1.8rem, 8vw, 2.3rem); }
+    .about-hero p { font-size: 1rem; line-height: 1.55; }
+
+    .about-container {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+      padding: 18px 16px 28px;
+    }
+
+    .about-card { padding: 21px 19px; }
+    .about-card h2 { font-size: 1.25rem; }
+    .about-card p,
+    .about-card ul { font-size: .96rem; }
+    .about-card:hover { transform: none; }
+
+    footer {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: 18px 18px 0 0;
+      font-size: .9rem;
+    }
+  }
